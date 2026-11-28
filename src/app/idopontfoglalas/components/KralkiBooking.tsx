@@ -1,18 +1,23 @@
-import type { ReactNode } from 'react'
+import Script from 'next/script'
 
-const BOOKING_URL = 'https://kralki.hu/foglalo/botanic-beauty-hajszalon'
+const BOOKING_URL = 'https://kralki.hu/foglalo/botanic-beauty-hajszalon?embed=1'
 
-export default function KralkiBooking({ footer }: { footer: ReactNode }) {
+export default function KralkiBooking() {
   return (
-    <div className="flex h-dvh flex-col pt-20">
-      <main className="relative min-h-0 flex-1 bg-[#0F1E14]">
-        <iframe
-          src={BOOKING_URL}
-          title="Időpontfoglalás - Botanic Beauty Hajszalon (Kralki)"
-          className="absolute inset-0 block h-full w-full border-0"
-        />
-      </main>
-      {footer}
-    </div>
+    <main className="pt-20">
+      <iframe
+        src={BOOKING_URL}
+        title="Időpontfoglalás – Botanic Beauty"
+        height={820}
+        className="block w-full border-0"
+        data-kralki-booking=""
+        data-kralki-scroll-offset="80"
+      />
+      <Script
+        id="kralki-booking-embed"
+        src="https://kralki.hu/booking-embed.js"
+        strategy="afterInteractive"
+      />
+    </main>
   )
 }

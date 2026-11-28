@@ -14,26 +14,8 @@ import {
 
 import ShinyButton from './landing/ShinyButton'
 
-const Footer = ({ compact = false }: { compact?: boolean }) => {
+const Footer = () => {
   const isBookingAvailable = process.env.IS_BOOKING_AVAILABLE === 'true'
-
-  if (compact) {
-    return (
-      <footer className="shrink-0 border-t border-white/10 bg-black/40 px-4 py-2 text-xs leading-relaxed text-white/70">
-        <nav
-          aria-label="Jogi információk"
-          className="flex flex-wrap justify-center gap-x-4 gap-y-1"
-        >
-          <Link href={PRIVACY_POLICY_ROUTE} className="hover:text-white">
-            Adatkezelési nyilatkozat
-          </Link>
-          <Link href={TERMS_OF_USE_ROUTE} className="hover:text-white">
-            Felhasználási feltételek
-          </Link>
-        </nav>
-      </footer>
-    )
-  }
 
   return (
     <footer className="w-full rounded-t-3xl bg-black/70 px-4 py-16 text-white backdrop-blur-md md:px-16 md:py-24">

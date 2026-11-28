@@ -49,7 +49,12 @@ const BookingPage = () => {
     return redirect(HOME_ROUTE)
   }
 
-  return <KralkiBooking footer={<Footer compact />} />
+  return (
+    <>
+      <KralkiBooking />
+      <Footer />
+    </>
+  )
 }
 
 export default BookingPage
