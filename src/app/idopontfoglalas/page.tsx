@@ -4,6 +4,8 @@ import { redirect } from 'next/navigation'
 import Footer from '@/components/Footer'
 import { HOME_ROUTE } from '@/constants/routes.constants'
 
+import KralkiBooking from './components/KralkiBooking'
+
 export const metadata: Metadata = {
   title: 'Botanic Beauty Hajszalon | Időpontfoglalás',
   description:
@@ -41,29 +43,13 @@ export const metadata: Metadata = {
   },
 }
 
-const KRALKI_BOOKING_URL = 'https://kralki.hu/foglalo/botanic-beauty-hajszalon'
-
 // The original flow is preserved in components/LegacyBookingPage.tsx.
 const BookingPage = () => {
   if (process.env.IS_BOOKING_AVAILABLE !== 'true') {
     return redirect(HOME_ROUTE)
   }
 
-  return (
-    <>
-      <main className="px-2 pb-8 pt-24 sm:px-4">
-        <div className="mx-auto max-w-7xl">
-          <iframe
-            src={KRALKI_BOOKING_URL}
-            title="Időpontfoglalás - Botanic Beauty Hajszalon (Kralki)"
-            className="block h-[calc(100dvh-10rem)] min-h-[640px] w-full rounded-2xl border-0"
-          />
-        </div>
-      </main>
-
-      <Footer />
-    </>
-  )
+  return <KralkiBooking footer={<Footer compact />} />
 }
 
 export default BookingPage
