@@ -72,6 +72,18 @@ const Footer = () => {
             </li>
           </ul>
         </nav>
+
+        <p className="mt-8 max-w-sm text-sm leading-relaxed text-white/70">
+          Az online időpontfoglalás nálunk a Kralkival működik. Ha a saját
+          vállalkozásodhoz keresel foglalórendszert,{' '}
+          <a
+            href="https://kralki.hu"
+            className="underline underline-offset-4 hover:text-white focus-visible:text-white"
+          >
+            próbáld ki a Kralkit
+          </a>
+          !
+        </p>
       </div>
 
       <Image

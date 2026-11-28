@@ -1,20 +1,8 @@
-/* eslint-disable prettier/prettier */
-
-import 'react-day-picker/style.css'
-
 import { Metadata } from 'next'
-import Image from 'next/image'
 import { redirect } from 'next/navigation'
 
-import { getBookingAvailability } from '@/actions/booking'
-import { getSalon } from '@/actions/salon'
-import { getSchedule } from '@/actions/schedule'
 import Footer from '@/components/Footer'
 import { HOME_ROUTE } from '@/constants/routes.constants'
-
-import MultiStepForm from './components/MultiStepForm'
-import { SearchParamService } from './types/searchParamService.type'
-import { getServiceIdByName } from './utils/getServiceIdByName.util'
 
 export const metadata: Metadata = {
   title: 'Botanic Beauty Hajszalon | Időpontfoglalás',
@@ -53,47 +41,25 @@ export const metadata: Metadata = {
   },
 }
 
-type BookingPageProps = {
-  searchParams: Promise<{
-    szolgaltatas: SearchParamService
-  }>
-}
+const KRALKI_BOOKING_URL = 'https://kralki.hu/foglalo/botanic-beauty-hajszalon'
 
-const BookingPage = async ({ searchParams }: BookingPageProps) => {
-  const isBookingAvailable = process.env.IS_BOOKING_AVAILABLE === 'true'
-  const szolgaltatasSearchParam = (await searchParams).szolgaltatas
-
-  if (!isBookingAvailable) {
+// The original flow is preserved in components/LegacyBookingPage.tsx.
+const BookingPage = () => {
+  if (process.env.IS_BOOKING_AVAILABLE !== 'true') {
     return redirect(HOME_ROUTE)
   }
 
-  const [bookings, schedule, salon] = await Promise.all([
-    getBookingAvailability(),
-    getSchedule(),
-    getSalon(),
-  ])
-
-  const serviceId = getServiceIdByName(szolgaltatasSearchParam)
-
   return (
     <>
-      <section className="mb-0! flex min-h-screen flex-col items-center justify-start overflow-hidden px-2 pt-24 sm:px-0">
-        <Image
-          alt="Botanic Beauty Hajszalon növény"
-          src="/leaves-vertical.png"
-          width={508}
-          height={1080}
-          className="absolute left-0 top-0 -z-10 rotate-[25deg] object-cover"
-        />
-
-        <MultiStepForm
-          schedule={schedule}
-          bookings={bookings || []}
-          serviceId={serviceId}
-          openingHours={salon?.openingHours ?? []}
-          specialOpeningHours={salon?.specialOpeningHours ?? []}
-        />
-      </section>
+      <main className="px-2 pb-8 pt-24 sm:px-4">
+        <div className="mx-auto max-w-7xl">
+          <iframe
+            src={KRALKI_BOOKING_URL}
+            title="Időpontfoglalás - Botanic Beauty Hajszalon (Kralki)"
+            className="block h-[calc(100dvh-10rem)] min-h-[640px] w-full rounded-2xl border-0"
+          />
+        </div>
+      </main>
 
       <Footer />
     </>
