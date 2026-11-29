@@ -1,7 +1,7 @@
 import Script from 'next/script'
 
 const BOOKING_URL =
-  'https://kralki.hu/foglalo/botanic-beauty-hajszalon?embed=1&amp;embedTheme=dark&amp;embedPanel=transparent'
+  'https://kralki.hu/foglalo/botanic-beauty-hajszalon?embed=1&embedTheme=dark&embedPanel=transparent'
 
 export default function KralkiBooking() {
   return (
