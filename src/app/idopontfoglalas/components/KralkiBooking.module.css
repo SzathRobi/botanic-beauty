@@ -1,0 +1,17 @@
+@media (prefers-reduced-motion: no-preference) {
+  .leaf {
+    transform-origin: 25% 80%;
+    animation: leaf-sway 2.8s ease-in-out infinite;
+  }
+}
+
+@keyframes leaf-sway {
+  0%,
+  100% {
+    transform: rotate(-8deg);
+  }
+
+  50% {
+    transform: rotate(12deg);
+  }
+}
