@@ -15,3 +15,24 @@
     transform: rotate(12deg);
   }
 }
+
+.skeleton {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: #0b150e;
+  animation: hide-skeleton 12s step-end forwards;
+}
+
+/* Keep the iframe rendered so Kralki can measure and report its height. */
+.frame[style*='height:'] + .skeleton,
+.frame:focus + .skeleton {
+  display: none;
+}
+
+/* Leave the iframe accessible if Kralki never sends a layout message. */
+@keyframes hide-skeleton {
+  to {
+    visibility: hidden;
+  }
+}
